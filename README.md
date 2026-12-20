@@ -55,6 +55,8 @@ Password reset and email verification use Resend. In production, verify a dedica
 
 The optional 11:30 unanswered-question reminder uses a small Cloudflare Worker as a scheduler while Vercel continues to host the app, database logic, and Resend integration. See [the Worker setup](workers/question-reminder/README.md). It sends one privacy-safe reminder only to verified members who have not answered yesterday's question.
 
+The optional **Watch together** link on the More page opens the couple's private room in the separate Watch Together app (deployed on Cloudflare). Set `WATCH_APP_URL` to that app's address and `WATCH_LINK_SECRET` to 32+ random characters. The room id comes from the couple id and that secret, so the link stays the same and can't be guessed. Leave either value empty to hide the link.
+
 ```sh
 pnpm run db:generate
 # Review generated SQL before applying to your development Neon branch.
