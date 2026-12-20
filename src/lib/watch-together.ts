@@ -2,6 +2,8 @@ import { createHmac } from "node:crypto";
 
 /**
  * The couple's private room in the separate Watch Together app.
+ * The `duo_` prefix makes it a room for two: no invite button, and a third
+ * person is turned away.
  *
  * The room id comes from the couple id and a secret that only this app knows,
  * so the link stays the same every time and can't be guessed, and the couple
@@ -9,7 +11,7 @@ import { createHmac } from "node:crypto";
  * to a server.
  */
 export function watchRoomId(secret: string, coupleId: string) {
-  return createHmac("sha256", secret).update(`olu-watch-room:${coupleId}`).digest("base64url").slice(0, 22);
+  return `duo_${createHmac("sha256", secret).update(`olu-watch-room:${coupleId}`).digest("base64url").slice(0, 22)}`;
 }
 
 export function watchTogetherHref(coupleId: string, name: string | null | undefined) {
