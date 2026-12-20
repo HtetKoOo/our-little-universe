@@ -9,7 +9,7 @@ test("each couple gets one stable, unguessable room", () => {
   assert.equal(room, watchRoomId(secret, "couple-a"));
   assert.notEqual(room, watchRoomId(secret, "couple-b"));
   assert.notEqual(room, watchRoomId("t".repeat(32), "couple-a"));
-  assert.match(room, /^[A-Za-z0-9_-]{22}$/);
+  assert.match(room, /^duo_[A-Za-z0-9_-]{22}$/);
   assert.equal(room.includes("couple-a"), false);
 });
 
